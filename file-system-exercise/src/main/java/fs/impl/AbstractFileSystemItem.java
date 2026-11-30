@@ -1,7 +1,7 @@
 package fs.impl;
 
 abstract class AbstractFileSystemItem {
-    private String name;
+    private final String name;
 
     AbstractFileSystemItem(String name) {
         this.name = name;
@@ -13,9 +13,5 @@ abstract class AbstractFileSystemItem {
 
     public String getName() {
         return this.name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
     }
 }
