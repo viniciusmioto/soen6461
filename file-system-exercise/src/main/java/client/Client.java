@@ -2,10 +2,21 @@ package client;
 
 import fs.IFactory;
 import fs.IFile;
+import fs.IFileSystemItem;
 import fs.IFolder;
 import fs.impl.Factory;
 
 public class Client {
+
+    static void printAll(IFileSystemItem anItem) {
+        System.out.println(anItem.getName());
+        if (anItem instanceof IFolder f) {
+            for (IFileSystemItem c : f.getChildren()) {
+                printAll(c);
+            }
+        }
+    }
+
     static void main() {
         IFactory fileSystemFactory = Factory.getInstance();
 
@@ -30,5 +41,12 @@ public class Client {
         System.out.println("docs size: " + folderDocs.getSize());
         System.out.println("img size: " + folderImg.getSize());
         System.out.println("root size: " + folderRoot.getSize());
+
+        System.out.println("--------------------------");
+
+        printAll(folderRoot);
+        folderRoot.getChildren().clear(); // all items removed
+        printAll(folderRoot); // prints only "root"
+
     }
 }

@@ -32,4 +32,8 @@ class Folder extends AbstractFileSystemItem implements IFolder {
             item.print(indent + "\t");
         }
     }
+
+    public List<IFileSystemItem> getChildren() {
+        return this.items;
+    }
 }

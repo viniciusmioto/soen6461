@@ -10,4 +10,5 @@ public interface IFileSystemItem {
     default void print() {
         print("");
     }
+
 }
