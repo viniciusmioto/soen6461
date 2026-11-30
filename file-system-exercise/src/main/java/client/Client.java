@@ -1,22 +1,9 @@
 package client;
 
-import fs.IFactory;
-import fs.IFile;
-import fs.IFileSystemItem;
-import fs.IFolder;
+import fs.*;
 import fs.impl.Factory;
 
 public class Client {
-
-    static void printAll(IFileSystemItem anItem) {
-        System.out.println(anItem.getName());
-        if (anItem instanceof IFolder f) {
-            for (IFileSystemItem c : f.getChildren()) {
-                printAll(c);
-            }
-        }
-    }
-
     static void main() {
         IFactory fileSystemFactory = Factory.getInstance();
 
@@ -44,9 +31,22 @@ public class Client {
 
         System.out.println("--------------------------");
 
-        printAll(folderRoot);
-        folderRoot.getChildren().clear(); // all items removed
-        printAll(folderRoot); // prints only "root"
+        IFileSystemItemIterator fileSystemIterator = folderRoot.createIterator();
+        while (fileSystemIterator.hasNext()) {
+            System.out.println(fileSystemIterator.next().getName());
+        }
+
+        System.out.println("--------------------------");
+
+        IFileSystemItemIterator fileSystemIterator2 = folderDocs.createIterator();
+
+        // cost of the safe variant
+        IFileSystemItem fileSystemItem3 = fileSystemIterator2.next();
+        if (fileSystemItem3 instanceof IFolder f) {
+            IFileSystemItemIterator fileSystemItemIterator3 = f.createIterator();
+
+            while (fileSystemItemIterator3.hasNext()) System.out.println(fileSystemItemIterator3.next().getName());
+        }
 
     }
 }

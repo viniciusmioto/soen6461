@@ -1,9 +1,11 @@
 package fs.impl;
 
 import fs.IFileSystemItem;
+import fs.IFileSystemItemIterator;
 import fs.IFolder;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 class Folder extends AbstractFileSystemItem implements IFolder {
@@ -33,7 +35,11 @@ class Folder extends AbstractFileSystemItem implements IFolder {
         }
     }
 
-    public List<IFileSystemItem> getChildren() {
-        return this.items;
+    List<IFileSystemItem> getChildren() {
+        return Collections.unmodifiableList(items);
+    }
+
+    public IFileSystemItemIterator createIterator() {
+        return new DepthFirstSearchItemIterator(this);
     }
 }
