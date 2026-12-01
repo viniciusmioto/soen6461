@@ -2,8 +2,8 @@ package observer.sort.impl;
 
 import observer.sort.ISort;
 import observer.sort.ISortIterator;
+import observer.sort.ISortObserver;
 import observer.sort.ITypeOfSort;
-import observer.sort.observer.ISortObserver;
 
 import java.util.ArrayList;
 import java.util.Iterator;

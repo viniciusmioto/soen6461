@@ -1,7 +1,7 @@
 package observer.sort.impl;
 
 import observer.sort.ISort;
-import observer.sort.observer.ISortObserver;
+import observer.sort.ISortObserver;
 
 import java.util.List;
 

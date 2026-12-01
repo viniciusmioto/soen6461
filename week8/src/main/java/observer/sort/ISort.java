@@ -1,7 +1,5 @@
 package observer.sort;
 
-import observer.sort.observer.ISortObserver;
-
 import java.util.List;
 
 public interface ISort<E extends Comparable<E>> {

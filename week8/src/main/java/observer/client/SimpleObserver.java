@@ -1,7 +1,7 @@
 package observer.client;
 
+import observer.sort.ISortObserver;
 import observer.sort.observer.ComparisonEvent;
-import observer.sort.observer.ISortObserver;
 import observer.sort.observer.SwapEvent;
 
 // ConcreteObserver used on slide 37 (its code is not shown): prints every event it receives.

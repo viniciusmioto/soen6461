@@ -1,7 +1,7 @@
 package observer.sort.impl;
 
+import observer.sort.ISortObserver;
 import observer.sort.observer.ComparisonEvent;
-import observer.sort.observer.ISortObserver;
 import observer.sort.observer.SwapEvent;
 
 import java.util.ArrayList;
