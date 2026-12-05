@@ -8,20 +8,34 @@ public class Client {
         IFactory fileSystemFactory = Factory.getInstance();
 
         IFolder folderRoot = fileSystemFactory.createFolder("root");
+
         IFile fileA = fileSystemFactory.createFile("a.txt", 10);
         IFile fileB = fileSystemFactory.createFile("b.txt", 20);
-        IFile fileC = fileSystemFactory.createFile("c.png", 30);
+        IFile fileC = fileSystemFactory.createFile("c.png", 7);
         IFile fileD = fileSystemFactory.createFile("d.md", 5);
+        IFile fileE = fileSystemFactory.createFile("e.txt", 50);
+        IFile fileF = fileSystemFactory.createFile("f.txt", 1);
 
         IFolder folderDocs = fileSystemFactory.createFolder("docs");
+        IObserver logger = new Logger();
+        IObserver sizeWatcher = new SizeWatcher(60, folderDocs);
+        folderDocs.attach(logger);
+        folderDocs.attach(sizeWatcher);
+
         IFolder folderImg = fileSystemFactory.createFolder("img");
 
         folderDocs.addItem(fileA);
         folderDocs.addItem(fileB);
+        folderDocs.addItem(fileE);
+        folderDocs.detach(logger);
+        folderDocs.addItem(fileF);
+
         folderImg.addItem(fileC);
+
         folderRoot.addItem(folderDocs);
         folderRoot.addItem(folderImg);
         folderRoot.addItem(fileD);
+        folderRoot.detach(logger);
 
         folderRoot.print();
 

@@ -10,10 +10,12 @@ class File extends AbstractFileSystemItem implements IFile {
         this.size = size;
     }
 
+    @Override
     public int getSize() {
         return this.size;
     }
 
+    @Override
     public void print(String indent) {
         System.out.println(indent + "├── " + this.getName() + "\t(" + this.getSize() + " kb)");
     }

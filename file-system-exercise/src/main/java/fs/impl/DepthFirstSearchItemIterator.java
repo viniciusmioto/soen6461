@@ -14,10 +14,12 @@ class DepthFirstSearchItemIterator implements IFileSystemItemIterator {
         stack.push(start);
     }
 
+    @Override
     public boolean hasNext() {
         return !stack.isEmpty();
     }
 
+    @Override
     public IFileSystemItem next() {
         IFileSystemItem current = stack.pop();
 
