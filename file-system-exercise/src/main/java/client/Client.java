@@ -17,9 +17,11 @@ public class Client {
         IFile fileF = fileSystemFactory.createFile("f.txt", 1);
 
         IFolder folderDocs = fileSystemFactory.createFolder("docs");
+
         IObserver logger = new Logger();
-        IObserver sizeWatcher = new SizeWatcher(60, folderDocs);
         folderDocs.attach(logger);
+
+        IObserver sizeWatcher = new SizeWatcher(60, folderDocs);
         folderDocs.attach(sizeWatcher);
 
         IFolder folderImg = fileSystemFactory.createFolder("img");

@@ -1,9 +1,10 @@
-class Object {
-    public boolean equals(
-            final Object anObject) {
-        return false;
-    }
-}
+package org.example;
+//class Object {
+//    public boolean equals(
+//            final Object anObject) {
+//        return false;
+//    }
+//}
 
 class Point extends Object {
     @Override
@@ -11,6 +12,7 @@ class Point extends Object {
         System.out.println("One implementation.");
         return false;
     }
+
     public boolean equals(final Point aPoint) {
         System.out.println("Another implementation.");
         return false;
@@ -18,7 +20,7 @@ class Point extends Object {
 }
 
 public class Overloading {
-     static void main(final String[] args) {
+    static void main(final String[] args) {
         final Point p1 = new Point();
         final Point p2 = new Point();
         final Object o = p1;

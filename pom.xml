@@ -24,6 +24,7 @@
         <module>excel_files</module>
         <module>week8</module>
         <module>file-system-exercise</module>
+        <module>week11</module>
     </modules>
 
 </project>
