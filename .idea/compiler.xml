@@ -7,17 +7,17 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="ExcelFiles" />
-        <module name="week1" />
+        <module name="week08" />
         <module name="OverridingAndOverloading" />
-        <module name="week8" />
+        <module name="week07" />
+        <module name="week06" />
+        <module name="week04" />
+        <module name="week01" />
         <module name="LiskovPrinciple" />
         <module name="DuckTyping" />
-        <module name="week4" />
         <module name="file-system-exercise" />
         <module name="week10" />
         <module name="WriterExample" />
-        <module name="week6" />
-        <module name="week7" />
       </profile>
       <profile name="Annotation profile for soen6461" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />

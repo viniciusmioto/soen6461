@@ -15,14 +15,14 @@
     <packaging>pom</packaging>
 
     <modules>
-        <module>week1</module>
-        <module>week2</module>
-        <module>week3</module>
-        <module>week4</module>
-        <module>week6</module>
-        <module>week7</module>
+        <module>week01</module>
+        <module>week02</module>
+        <module>week03</module>
+        <module>week04</module>
+        <module>week06</module>
+        <module>week07</module>
         <module>excel_files</module>
-        <module>week8</module>
+        <module>week08</module>
         <module>file-system-exercise</module>
         <module>week11</module>
         <module>week10</module>
