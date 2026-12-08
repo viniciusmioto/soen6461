@@ -1,7 +1,9 @@
 package client;
 
 import fs.*;
+import fs.impl.Compressed;
 import fs.impl.Factory;
+import fs.impl.ReadOnly;
 
 public class Client {
     static void main() {
@@ -11,7 +13,7 @@ public class Client {
 
         IFile fileA = fileSystemFactory.createFile("a.txt", 10);
         IFile fileB = fileSystemFactory.createFile("b.txt", 20);
-        IFile fileC = fileSystemFactory.createFile("c.png", 7);
+        IFile fileC = fileSystemFactory.createFile("c.png", 70);
         IFile fileD = fileSystemFactory.createFile("d.md", 5);
         IFile fileE = fileSystemFactory.createFile("e.txt", 50);
         IFile fileF = fileSystemFactory.createFile("f.txt", 1);
@@ -63,6 +65,14 @@ public class Client {
 
             while (fileSystemItemIterator3.hasNext()) System.out.println(fileSystemItemIterator3.next().getName());
         }
+
+        System.out.println("--------------------------");
+
+        IFileSystemItem compressedC = new Compressed(fileC);
+        System.out.println("Compressed " + compressedC.getName() + " (" + compressedC.getSize() + ")");
+
+        IFileSystemItem readOnlyCompressedE = new ReadOnly(new Compressed(fileE));
+        System.out.println(readOnlyCompressedE.getName());
 
     }
 }
