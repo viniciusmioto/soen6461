@@ -1,0 +1,24 @@
+package x_decorator.sort.impl;
+
+import x_decorator.sort.ISort;
+
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+
+public class ToLowerCaseDecorator extends SortDecorator<String> {
+    public ToLowerCaseDecorator(final ISort<String> aSortAlgorithm) {
+        super(aSortAlgorithm);
+    }
+
+    @Override
+    public List<String> sort(final List<String> aList) {
+        final List<String> newList = new ArrayList<>();
+        final Iterator<String> iterator = aList.iterator();
+        while (iterator.hasNext()) {
+            final String s = iterator.next();
+            newList.add(s.toLowerCase());
+        }
+        return this.getDecoratedSortAlgorithm().sort(newList);
+    }
+}
