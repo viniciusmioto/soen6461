@@ -14,11 +14,10 @@ public class Client {
         final ISort<String> sortAlgorithm = Factory.getInstance().getSortAlgorithm();
         System.out.println(sortAlgorithm.sort(listOfNames));
 
-        final ISort<String> sortAlgorithms = Factory.getInstance().getInternalSortAlgorithms();
+        final ITypeOfSort<String> sortAlgorithms = Factory.getInstance().getInternalSortAlgorithms();
         System.out.println(sortAlgorithms.sort(listOfNames));
 
-        final ITypeOfSort<String> compositeOfSortAlgorithms = (ITypeOfSort<String>) sortAlgorithms;
-        final List<ISort<String>> i = compositeOfSortAlgorithms.getSortAlgorithms();
+        final List<ISort<String>> i = sortAlgorithms.getSortAlgorithms();
 
         System.out.println("Quantity of Sort Algorithms: " + i.size());
         // Accessing the list of Sort Algorithms directly

@@ -19,12 +19,11 @@ public class Client {
         s.addObserver(observer);
         System.out.println(s.sort(l));
 
-        final ISort<String> t = Factory.getInstance().getInternalSortAlgorithms();
+        final ITypeOfSort<String> t = Factory.getInstance().getInternalSortAlgorithms();
         t.addObserver(observer); // the Composite forwards the observer to each of its algorithms
-        final ITypeOfSort<String> c = (ITypeOfSort<String>) t;
 
         // Use one specific sort algorithm...
-        final ISortIterator<String> i = c.getSortAlgorithms();
+        final ISortIterator<String> i = t.getSortAlgorithms();
         System.out.println(i.getNext().sort(l));
         // Use all sort algorithms...
         System.out.println(t.sort(l));
@@ -36,8 +35,8 @@ public class Client {
                 "Leon Kowalski", "Taffey Lewis", "Pris", "Rachael", "J.F. Sebastian",
                 "Dr. Eldon Tyrell", "Zhora", "Hodge", "Mary");
 
-        final ISort<String> allSorts = Factory.getInstance().getInternalSortAlgorithms();
-        final ISortIterator<String> algorithms = ((ITypeOfSort<String>) allSorts).getSortAlgorithms();
+        final ITypeOfSort<String> allSorts = Factory.getInstance().getInternalSortAlgorithms();
+        final ISortIterator<String> algorithms = allSorts.getSortAlgorithms();
         final List<CountingObserver<String>> counters = new ArrayList<CountingObserver<String>>();
         while (algorithms.hasNext()) {
             final ISort<String> algorithm = algorithms.getNext();

@@ -15,11 +15,10 @@ public class Client {
         final ISort<String> sortAlgorithm = Factory.getInstance().getSortAlgorithm();
         System.out.println(sortAlgorithm.sort(listOfNames));
 
-        final ISort<String> sortAlgorithms = Factory.getInstance().getInternalSortAlgorithms();
+        final ITypeOfSort<String> sortAlgorithms = Factory.getInstance().getInternalSortAlgorithms();
         System.out.println(sortAlgorithms.sort(listOfNames));
 
-        final ITypeOfSort<String> compositeOfSortAlgorithms = (ITypeOfSort<String>) sortAlgorithms;
-        final ISortIterator<String> i = compositeOfSortAlgorithms.getSortAlgorithms();
+        final ISortIterator<String> i = sortAlgorithms.getSortAlgorithms();
 
         // i.remove(0); // annot find symbol:   method remove(int)
 

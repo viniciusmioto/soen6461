@@ -41,7 +41,7 @@ public class Factory {
         return new SelectionSort<E>();
     }
 
-    public <E extends Comparable<? super E>> ISort<E> getInternalSortAlgorithms() {
+    public <E extends Comparable<? super E>> ITypeOfSort<E> getInternalSortAlgorithms() {
         final ITypeOfSort<E> internalSorts = new TypeOfSort<E>("Internal Sorts");
 
         final ISort<E> bubbleSortAlgorithm = this.getBubbleSortAlgorithm();
