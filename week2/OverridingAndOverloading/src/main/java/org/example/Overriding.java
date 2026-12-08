@@ -1,8 +1,11 @@
+package org.example;
+
 class SuperClass {
     public void foo() {
         System.out.println("One implementation.");
     }
 }
+
 class SubClass extends SuperClass {
     public void foo() {
         super.foo(); // Calls super class foo
@@ -11,7 +14,7 @@ class SubClass extends SuperClass {
 }
 
 public class Overriding {
-     static void main(final String[] args) throws InstantiationException, IllegalAccessException {
+    static void main(final String[] args) throws InstantiationException, IllegalAccessException {
         final SuperClass superClass = new SubClass();
         superClass.foo();
 
